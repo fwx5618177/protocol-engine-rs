@@ -1,0 +1,76 @@
+[package]
+name = "protocol-rust"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "High-performance protocol engineering showcase in Rust"
+license = "MIT"
+repository = "https://github.com/yourusername/protocol-rust"
+
+[dependencies]
+# 异步运行时
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# 序列化与反序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_bytes = "0.11"
+
+# 网络与协议
+bytes = "1.0"
+tokio-stream = "0.1"
+
+# 并发与同步
+crossbeam = "0.8"
+dashmap = "5.0"
+
+# 加密与哈希
+sha2 = "0.10"
+ring = "0.16"
+
+# 随机数生成
+rand = { version = "0.8", features = ["getrandom"] }
+getrandom = "0.2"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# 性能优化
+object-pool = "0.5"
+
+# 工具库
+hex = "0.4"
+uuid = "1.0"
+
+# 监控与日志
+tracing = "0.1"
+tracing-subscriber = "0.3"
+metrics = "0.21"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.0"
+tokio-test = "0.4"
+
+[[bench]]
+name = "trading_engine"
+harness = false
+
+[[bench]]
+name = "network_performance" 
+harness = false
+
+[[bench]]
+name = "atomic_swap_performance"
+harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+debug = true
