@@ -1,5 +1,9 @@
 # Protocol Rust - 高性能协议实现
 
+**中文** | [English](README_EN.md)
+
+---
+
 ## 📋 核心功能
 
 ### 1. P2P 网络协议
